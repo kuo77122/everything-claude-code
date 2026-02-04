@@ -17,6 +17,7 @@
 - **PR creation**: Logs PR URL and GitHub Actions status
 - **Prettier**: Auto-formats JS/TS files after edit
 - **TypeScript check**: Runs tsc after editing .ts/.tsx files
+- **Ruff check**: Runs Ruff after editing .py files
 - **console.log warning**: Warns about console.log in edited files
 
 ### Stop

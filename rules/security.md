@@ -14,16 +14,25 @@ Before ANY commit:
 
 ## Secret Management
 
-```typescript
-// NEVER: Hardcoded secrets
-const apiKey = "sk-proj-xxxxx"
+```python
+from __future__ import annotations
 
-// ALWAYS: Environment variables
-const apiKey = process.env.OPENAI_API_KEY
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
-if (!apiKey) {
-  throw new Error('OPENAI_API_KEY not configured')
-}
+
+class Settings(BaseSettings):
+    """Application settings loaded from environment variables."""
+
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+
+    openai_api_key: str
+
+
+settings = Settings()
+
+if not settings.openai_api_key:
+    msg = "OPENAI_API_KEY not configured"
+    raise RuntimeError(msg)
 ```
 
 ## Security Response Protocol

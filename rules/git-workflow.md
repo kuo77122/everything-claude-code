@@ -2,6 +2,8 @@
 
 ## Commit Message Format
 
+Follow the Conventional Commits 1.0.0 format:
+
 ```
 <type>: <description>
 
@@ -42,4 +44,4 @@ When creating PRs:
 
 4. **Commit & Push**
    - Detailed commit messages
-   - Follow conventional commits format
+   - Follow the conventional commits format
